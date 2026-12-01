@@ -14,6 +14,7 @@
     --muted: #9e9e9e;
     --border: #2a2a2a;
     --accent: #5b5b5b;
+    --primary: #2563eb;
 }
 
 * {
@@ -103,12 +104,32 @@ input:not(.button):focus {
     margin-top: 20px;
     font-size: 0.85rem;
     text-align: center;
-    color: var(--muted);
+    color: var(--text);
     text-decoration: none;
 }
 
 .navegacion:hover {
     color: var(--text);
+}
+
+.primaryButton {
+    background: var(--primary);
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 12px;
+    font: inherit;
+    color: #ffffff;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition:
+        background 0.2s,
+        transform 0.1s;
+}
+
+.primaryButton:hover {
+    background: #132b61;
 }
 
 td {
@@ -173,4 +194,32 @@ textarea {
 
 #formFotos {
     max-width: 50dvw;
+}
+
+#secciones {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-align: center;
+}
+
+#secciones a {
+    font-size: 2rem;
+    text-decoration: none;
+    color: var(--text);
+}
+
+input::file-selector-button {
+    background-color: var(--primary);
+    color: var(--text);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 12px;
+    font-weight: 600;
+}
+
+input::file-selector-button:hover {
+    background: #132b61;
+    transition: background 0.2s;
 }

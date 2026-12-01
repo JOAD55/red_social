@@ -7,13 +7,38 @@
         <title>Fotos</title>
     </head>
     <body>
-        <main id="formFotos">
-            Correo:
-            <input type="email" id="txtEmail" name="txtEmail" />
-            <input type="file" name="foto" id="foto" />
-            Descripcion:
-            <textarea name="txtDescripcion" id="txtDescripcion"></textarea>
-            <input type="button" value="Enviar" class="button" onclick="enviarFoto()"/>
+        <main id="principal">
+            <h1 id="lblBienvenido">FOTOS</h1>
+            <table width="100%">
+                <tr>
+                    <td width="25%" id="secciones">
+                        <a href="principal.html">MENSAJES</a>
+                        <br />
+                        <a href="fotos.html">FOTOS</a>
+                    </td>
+                    <td width="75%">
+                        Correo:
+                        <input type="email" id="txtEmail" name="txtEmail" />
+                        <input
+                            type="file"
+                            name="foto"
+                            id="foto"
+                            accept=".jpg, .png"
+                        />
+                        Descripcion:
+                        <textarea
+                            name="txtDescripcion"
+                            id="txtDescripcion"
+                        ></textarea>
+                        <input
+                            type="button"
+                            value="Enviar"
+                            class="button"
+                            onclick="enviarFoto()"
+                        />
+                    </td>
+                </tr>
+            </table>
         </main>
         <script src="js/fotos.js"></script>
     </body>
