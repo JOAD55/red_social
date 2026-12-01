@@ -71,6 +71,9 @@ function leerMensajes() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+  if (usuarioEmail === null) {
+    window.location.replace("/index.html");
+  }
   leerMensajes();
   document.getElementById("lblBienvenido").innerHTML = `Sesión actual: ${usuarioEmail}`;
 });

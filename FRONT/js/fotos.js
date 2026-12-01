@@ -2,12 +2,13 @@ var txtEmail = document.getElementById("txtEmail");
 var tglFoto = document.getElementById("foto");
 var txtDescripcion = document.getElementById("txtDescripcion");
 const usuarioEmail = sessionStorage.getItem("usuarioEmail");
+var files;
 
 function enviarFoto() {
   try {
     var foto = {
       correo: txtEmail.value,
-      foto: tglFoto.value,
+      foto: files[0].name,
       descripcion: txtDescripcion.value,
     };
 
@@ -18,6 +19,8 @@ function enviarFoto() {
       },
       body: JSON.stringify(foto),
     };
+
+    console.log(JSON.stringify(foto));
 
     fetch("http://localhost:81/foto", opciones)
       .then((data) => {
@@ -32,8 +35,20 @@ function enviarFoto() {
       })
       .catch(function (error) {
         alert(error);
+        console.log(error);
       });
   } catch (error) {
     alert(error);
+    console.log(error);
   }
 }
+
+tglFoto.addEventListener("change", () => {
+  files = tglFoto.files;
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  if (usuarioEmail === null) {
+    window.location.replace("/index.html");
+  }
+});
