@@ -55,8 +55,42 @@ function imageUploaded() {
   reader.readAsDataURL(file);
 }
 
+function leerFotos() {
+  fetch("http://localhost:81/foto", {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  })
+    .then(function (datos) {
+      return datos.json();
+    })
+    .then(function (data) {
+      console.log(data.datos.length);
+      let fotos = "";
+
+      for (let i = 0; i < data.datos.length; i++) {
+        fotos += `
+          Correo: <span>${data.datos[i].correo}</span><br>
+          Descripcion: <span>${data.datos[i].descripcion}</span><br>
+          Fecha y Hora: ${data.datos[i].fecha_hora}<br>
+          <img class="fotoIndividual" src="data:image/png;base64,${data.datos[i].foto}" alt="Foto subida" style="max-width: 300px;" />
+          <br><br>
+        `;
+      }
+
+      document.getElementById("fotos").innerHTML = fotos;
+    })
+    .catch(function (error) {
+      alert("Ocurrio un error al leer las fotos");
+      console.log(error);
+    });
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   if (usuarioEmail === null) {
     window.location.replace("/index.html");
+    return;
   }
+  leerFotos();
 });
