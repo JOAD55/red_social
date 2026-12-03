@@ -28,9 +28,9 @@ try {
                 echo json_encode($respuesta);
             } else {
                 $datos = $foto->listar();
-                $respuesta = ["datos" => []];
+                $respuesta = array("datos" => array());
                 while ($resultado = mysqli_fetch_assoc($datos)) {
-                    $respuesta["datos"] = [
+                    $respuesta["datos"][] = [
                         "id" => $resultado["id"],
                         "correo" => $resultado["correo"],
                         "foto" => $resultado["foto"],
