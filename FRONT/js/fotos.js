@@ -30,6 +30,7 @@ function enviarFoto() {
           txtEmail.value = null;
           foto.value = null;
           txtDescripcion.value = null;
+          leerFotos();
         } else {
           alert("Error al subir la foto");
         }
@@ -85,6 +86,11 @@ function leerFotos() {
       alert("Ocurrio un error al leer las fotos");
       console.log(error);
     });
+}
+
+function logout() {
+  sessionStorage.removeItem("usuarioEmail");
+  window.location.replace("/index.html");
 }
 
 document.addEventListener("DOMContentLoaded", function () {

@@ -70,10 +70,16 @@ function leerMensajes() {
     });
 }
 
+function logout() {
+  sessionStorage.removeItem("usuarioEmail");
+  window.location.replace("/index.html");
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   if (usuarioEmail === null) {
     window.location.replace("/index.html");
   }
   leerMensajes();
-  document.getElementById("lblBienvenido").innerHTML = `Sesión actual: ${usuarioEmail}`;
+  document.getElementById("lblBienvenido").innerHTML =
+    `Sesión actual: ${usuarioEmail}`;
 });
